@@ -33,6 +33,11 @@ class DeviceService(
             .orElseThrow { NoSuchElementException("Device not found") }
     }
 
+    @Transactional(readOnly = true)
+    fun loadDevices(): List<Device> {
+        return deviceRepository.findAll().toList()
+    }
+
     @Transactional
     fun updateDevice(id: UUID, request: DeviceUpdateRequest): Device {
         val device = deviceRepository.findById(id)
