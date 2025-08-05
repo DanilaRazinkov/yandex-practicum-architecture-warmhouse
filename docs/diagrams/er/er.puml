@@ -1,0 +1,45 @@
+@startuml
+
+entity User{
+    * id: UUID
+    fio: String
+    address: String
+    phone: String
+    email: String
+    type: String
+}
+
+entity House{
+    * id: UUID
+    address: String
+    name: String
+}
+
+entity Device{
+    * id: UUID
+    type_id: Int
+    house_id: UUID
+    serial_number: UUID
+    status: String ' active/inactive
+    location: String
+}
+
+entity DeviceType{
+    * id: Int
+    name: String
+}
+
+entity TelemetryData{
+    * id: UUID
+    device_id: UUID
+    created_at: DateTime
+    payload: Json
+}
+
+
+User ||--o{ House
+House ||--o{ Device
+Device ||--|| DeviceType
+Device ||--o{ TelemetryData
+
+@enduml

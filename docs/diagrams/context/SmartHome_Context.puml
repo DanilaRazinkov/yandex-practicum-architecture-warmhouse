@@ -1,0 +1,15 @@
+@startuml
+top to bottom direction
+
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+Person(user, "Customer", "User of 'Warm House'")
+
+System(smart_home, "Warm House", "Control and manage Sensors")
+
+System_Ext(sensor, "Sensor", "Collect information from house and execute commands")
+
+Rel(user, smart_home, "Receives information about the temperature in the house. Manages the temperature.", "HTTP")
+Rel(smart_home, sensor, "Collects data from sensors and controls them", "HTTP")
+
+@enduml

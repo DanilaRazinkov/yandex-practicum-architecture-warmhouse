@@ -1,0 +1,25 @@
+@startuml
+top to bottom direction
+
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+ContainerDb(db, "Heat Database", "PostgreSQL", "Store heat device data")
+Container(automation, "Automation Service", "JS", "Create and control automation settings")
+Container(telemetry, "Telemetry Service", "GO", "Collect Telemetry from devices")
+
+Container_Boundary(heat, "Heating Service") {
+    Component(deviceController, "Device Controller")
+    Component(commandController, "Command Controller")
+    Component(deviceService, "Device Service")
+}
+
+Rel(automation, commandController, "Send command to heating system", "HTTP")
+Rel(telemetry, deviceController, "Load devices data", "HTTP")
+
+Rel(deviceController, deviceService, "Load and update device data")
+Rel(commandController, deviceService, "Send command on devices")
+
+Rel(deviceService, db, "Store heating devices data")
+
+
+@enduml
