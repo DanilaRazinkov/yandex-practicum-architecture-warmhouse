@@ -64,6 +64,10 @@ class DeviceController(
     fun createDevice(@RequestBody request: DeviceCreateRequest) =
         DeviceResponse.fromEntity(deviceService.createDevice(request))
 
+    @GetMapping
+    fun loadDevices() =
+        deviceService.loadDevices().map { DeviceResponse.fromEntity(it) }
+
     @GetMapping("/{id}")
     fun loadDevice(@PathVariable id: UUID) =
         DeviceResponse.fromEntity(deviceService.loadDevice(id))

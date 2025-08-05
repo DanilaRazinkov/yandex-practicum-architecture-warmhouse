@@ -50,7 +50,7 @@ services:
 
   telemetry-app:
     build:
-      context: ./temperature-api
+      context: ./telemetry-api
       dockerfile: Dockerfile
     container_name: telemetry-app
     depends_on:

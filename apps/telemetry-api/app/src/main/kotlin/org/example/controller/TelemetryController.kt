@@ -51,9 +51,8 @@ class TelemetryController(
         )
     }
 
-    @GetMapping("/{deviceId}")
-    fun loadTelemetry(
-    ): List<TelemetryResponse> {
+    @GetMapping
+    fun loadTelemetry(): List<TelemetryResponse> {
         return telemetryService.loadLatestTelemetry()
     }
 }

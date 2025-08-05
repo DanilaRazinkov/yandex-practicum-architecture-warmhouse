@@ -28,7 +28,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-    
+
     post:
       tags: [ device ]
       summary: Create a new device
@@ -79,8 +79,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-    
-    patch:
+
+    put:
       tags: [ device ]
       summary: Update device metadata
       operationId: updateDevice
