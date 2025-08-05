@@ -1,0 +1,26 @@
+@startuml
+top to bottom direction
+
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+ContainerDb(db, "Automation Database", "PostgreSQL", "Store automation device data")
+Container(web, "WebUI", "React")
+
+Container_Boundary(automation, "Automation Service") {
+    Component(automationController, "Automation settings Controller")
+    Component(automationService, "Automation settings Service")
+    Component(scheduleService, "Schedule Service")
+    Component(api, "Devices Service Api Client")
+}
+
+Rel(web, automationController, "Create and update automation settings", "HTTP")
+Rel(automationController, automationService, "Create and update automation settings")
+
+Rel(automationService, api, "Call Devices API")
+Rel(automationService, scheduleService, "Create schedule actions")
+
+Rel(automationService, db, "Store automation data")
+Rel(scheduleService, db, "Store schedule data")
+
+
+@enduml

@@ -1,0 +1,46 @@
+@startuml
+
+class User{
+    +id: UUID
+    +fio: String
+    +address: String
+    +phone: String
+    +email: String
+    +type: UserType
+}
+
+enum UserType{
+    MANAGER
+    CUSTOMER
+}
+
+class ProfileController{
+    +createUser(request: UserCreateRequest) : UserResponse - Create user
+    +loadUser(id: UUID) : UserResponse - Load user
+    +loadUsers() : List<UserResponse> - Load all users
+    +deleteUser(id: UUID) - Delete user
+}
+
+class ProfileService{
+    +createUser(request: UserCreateRequest) : UserResponse - Create user
+    +loadUser(id: UUID) : UserResponse - Load user
+    +loadUsers() : List<UserResponse> - Load all users
+    +deleteUser(id: UUID) - Delete user
+}
+
+class ProfileRepository{
+    +save(user: User) : User - Create/Update user data
+    +findAll() : List<User> - Load all users
+    +findById(id: UUID) : Optional<User> - Load user by id
+    +deleteSoft(user: User) - Soft user deletion
+}
+
+ProfileController --> ProfileService : Work with user logic
+
+ProfileService --> ProfileRepository : Store and update data
+
+ProfileService --> User
+
+User --> UserType
+
+@enduml

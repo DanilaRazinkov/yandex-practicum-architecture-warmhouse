@@ -21,3 +21,19 @@ CREATE TABLE IF NOT EXISTS sensors (
 CREATE INDEX IF NOT EXISTS idx_sensors_type ON sensors(type);
 CREATE INDEX IF NOT EXISTS idx_sensors_location ON sensors(location);
 CREATE INDEX IF NOT EXISTS idx_sensors_status ON sensors(status);
+
+CREATE TABLE IF NOT EXISTS telemetry (
+    id UUID PRIMARY KEY,
+    device_id VARCHAR,
+    temperature NUMERIC,
+    timestamp TIMESTAMP DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS device (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    type_id INTEGER NOT NULL,
+    house_id UUID NOT NULL,
+    serial_number UUID NOT NULL UNIQUE,
+    status VARCHAR(10) NOT NULL CHECK (status IN ('ACTIVE', 'INACTIVE')),
+    location VARCHAR(100) NOT NULL
+);

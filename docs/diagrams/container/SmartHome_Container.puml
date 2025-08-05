@@ -1,0 +1,45 @@
+@startuml
+top to bottom direction
+
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+Person(user, "Customer", "User of 'Smart House'")
+
+System_Ext(sensor, "Sensor", "Collect information from house and execute commands")
+
+System_Boundary(smart_home, "Smart House") {
+    Container(web, "WebUI", "React")
+
+
+    System_Boundary(devices, "Smart House devices") {
+        Container(heat, "Heating Service", "Kotlin", "Control Heating devices")
+        Container(light, "Light Service", "Kotlin", "Control Light devices")
+        Container(gate, "Gate Service", "Kotlin", "Control Gate devices")
+        Container(camera, "Camera Service", "Kotlin", "Control Camera devices")
+    }
+
+    Container(profile, "Profile Service", "Python", "Work with customers")
+    Container(telemetry, "Telemetry Service", "Kotlin", "Collect Telemetry from devices")
+    Container(automation, "Automation Service", "JS", "Create and control automation settings")
+
+    ContainerDb(db, "Database", "PostgreSQL", "Store information of devices, automation, users, etc.")
+}
+
+Rel(user, web, "Work with WebUI", "HTTPS")
+Rel(web, profile, "Load and update user's data", "HTTP")
+Rel(web, automation, "Load and update automation data", "HTTP")
+Rel(web, telemetry, "Load telemetry data", "HTTP")
+
+Rel(web, devices, "Load device data", "HTTP")
+Rel(devices, sensor, "Load data and control sensors", "UDP/TCP")
+
+Rel(telemetry, devices, "Load devices data", "HTTP")
+Rel(automation, devices, "Send automation commands", "HTTP")
+
+Rel(profile, db, "Store user's data", "SQL")
+Rel(automation, db, "Store automation data", "SQL")
+Rel(telemetry, db, "Store telemetry data", "SQL")
+Rel(devices, db, "Store devices data", "SQL/JDBC")
+
+
+@enduml
